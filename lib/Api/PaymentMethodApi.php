@@ -30,6 +30,7 @@ namespace Killbill\Client\Swagger\Api;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\ResponseException;
 use GuzzleHttp\Psr7\MultipartStream;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
@@ -132,12 +133,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -207,6 +213,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -308,12 +318,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -328,7 +338,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -419,12 +429,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -490,6 +505,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -599,12 +618,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -619,7 +638,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -706,12 +725,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -773,6 +797,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -872,12 +900,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -892,7 +920,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -980,12 +1008,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -1055,6 +1088,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -1148,12 +1185,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1168,7 +1205,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -1248,12 +1285,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -1315,6 +1357,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -1385,12 +1431,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1405,7 +1451,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -1493,12 +1539,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -1568,6 +1619,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -1657,12 +1712,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1677,7 +1732,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -1759,12 +1814,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -1828,6 +1888,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -1903,12 +1967,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1923,7 +1987,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -2013,12 +2077,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -2090,6 +2159,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -2178,12 +2251,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2198,7 +2271,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -2285,12 +2358,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -2352,6 +2430,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -2453,12 +2535,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2473,7 +2555,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
@@ -2565,12 +2647,17 @@ class PaymentMethodApi
             $options = $this->createHttpClientOption();
             try {
                 $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
+            } catch (ResponseException $e) {
                 throw new ApiException(
                     "[{$e->getCode()}] {$e->getMessage()}",
                     $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                    $e->getResponse()->getHeaders(),
+                    $e->getResponse()->getBody()->getContents()
+                );
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode()
                 );
             }
 
@@ -2644,6 +2731,10 @@ class PaymentMethodApi
                     return $this->handleResponse($request, $response, $returnType);
                 },
                 function ($exception) {
+                    if (!$exception instanceof ResponseException) {
+                        throw $exception;
+                    }
+
                     $response = $exception->getResponse();
                     $statusCode = $response->getStatusCode();
                     throw new ApiException(
@@ -2747,12 +2838,12 @@ class PaymentMethodApi
             $httpBody = $_tempBody;
             // \stdClass has no __toString(), so we should encode it manually
             if ($httpBody instanceof \stdClass && $headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             } elseif (is_array($httpBody) && $headers['Content-Type'] === 'application/json') {
                 $httpBody = array_map(function($value) {
                     return ObjectSerializer::sanitizeForSerialization($value);
                 }, $_tempBody);
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($httpBody);
+                $httpBody = json_encode($httpBody, JSON_THROW_ON_ERROR);
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2767,7 +2858,7 @@ class PaymentMethodApi
                 $httpBody = new MultipartStream($multipartContents);
 
             } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+                $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
 
             } else {
                 // for HTTP post (form)
